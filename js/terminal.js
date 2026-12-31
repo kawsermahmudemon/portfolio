@@ -43,7 +43,7 @@ Status: Engineering low-cost solutions for climate resilience & rural health.`,
 - Hardware: Arduino, Raspberry Pi, IoT Circuit Design
 - Databases: PostgreSQL, MongoDB, Firebase`,
 
-    'contact': `Email: mdemonsarker.personal@gmail.com
+    'contact': `Email: emonsarker.personal@gmail.com
 Phone: +880 1575730125
 LinkedIn: linkedin.com/in/kawsermahmudemon`,
 
