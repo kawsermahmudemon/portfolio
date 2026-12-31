@@ -38,6 +38,7 @@ T = dict(
     tools_h=('What I work with', 'যা নিয়ে কাজ করি'),
     journey_h=('Journey', 'পথচলা'),
     rec_h=('Recognition', 'স্বীকৃতি'), quotes_h=('What my teachers say', 'শিক্ষকদের কথা'),
+    quotes_p=('From their recommendation letters, September 2025.', 'তাঁদের সুপারিশপত্র থেকে, সেপ্টেম্বর ২০২৫।'),
     cert_h=('Certificates', 'সার্টিফিকেট'),
     code_h=('Code on GitHub', 'GitHub-এ আমার কোড'),
     code_p=('Public repositories you can read, run and change.', 'সবার জন্য খোলা কোড, পড়তে, চালাতে আর বদলাতে পারেন।'),
@@ -152,7 +153,7 @@ RECOGNITION = [
 
 QUOTES = [
     ('He is the most resilient, impactful, and community-driven young leader I have ever encountered.', 'Md. Abdul Mannan Sarker', 'Principal, Belkuchi Model College'),
-    ('He demonstrated a blend of intellectual genius, technological ingenuity, and community-driven leadership.', 'Md. Mehedi Masud', 'Headmaster, Shohagpur Nutanpara A.S. High School'),
+    ('He consistently demonstrated a blend of intellectual genius, technological ingenuity, and community-driven leadership.', 'Md. Mehedi Masud', 'Headmaster, Shohagpur Nutanpara A.S. High School'),
     ('A rare student who combines a scientific mind with a deeply compassionate heart.', 'Bedyut Kumar Saha', 'Senior Lecturer, Biology'),
     ('A true technologist, someone who sees technology as a language to solve deeply human problems.', 'Md. Azizul Islam', 'Senior Lecturer, ICT'),
     ('A master communicator, a sharp critical thinker, and a compassionate cultural leader.', 'Md. Shamsul Alam', 'Assistant Professor, English'),

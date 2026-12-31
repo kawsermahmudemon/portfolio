@@ -197,7 +197,7 @@ def home():
 <ul class="certs" id="cert-grid">
 {certs}</ul>
 <button class="btn line after" type="button" data-more="cert-grid">{t('more_cert')}</button></section>
-<section><div class="intro"><h2>{t('quotes_h')}</h2></div>
+<section><div class="intro"><h2>{t('quotes_h')}</h2><p>{t('quotes_p')}</p></div>
 <ul class="quotes">{''.join(f'<li><q lang="en">{esc(q)}</q><p>{esc(n)}, {esc(r)}</p></li>' for q, n, r in QUOTES)}</ul></section>
 <section id="code"><div class="intro"><h2>{t('code_h')}</h2><p>{t('code_p')}</p></div>
 <ul class="repos" id="repos">{''.join(f'<li data-repo="{n}"><a href="https://github.com/{n}">{n.split("/")[1]}</a><p>{two((d, b))}</p><p class="meta"></p></li>' for n, d, b in REPOS)}</ul>
