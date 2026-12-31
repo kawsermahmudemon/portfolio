@@ -1,46 +1,21 @@
-# ⚡ Emon — Developer Portfolio
+# Emon Sarker
 
-A dark cinematic, award-winning personal portfolio built with vanilla HTML, CSS, and JavaScript. Powered by GSAP animations, Lenis smooth scrolling, and deployed on Vercel.
+My personal website: https://kawsermahmudemon.vercel.app
 
-## 🚀 Live Demo
+It is plain HTML, CSS and JavaScript with no framework. The cloth on every page is drawn thread by thread by a small loom in `js/loom.js`.
 
-> Coming soon — will be deployed at `emon.vercel.app`
+## Change the text
 
-## ✨ Features
+1. Edit `tools/content.py` (projects, journey, writing, contact) or `tools/certificates.py`. Texts in `content.py` are pairs: English, then Bangla.
+2. Run `python3 tools/build.py`. It needs ImageMagick for certificate pictures.
+3. Commit and push. Vercel publishes `main` by itself.
 
-- 🎬 Cinematic dark design with Apple-level polish
-- 🎯 GSAP ScrollTrigger-powered scroll animations
-- 🧈 Lenis buttery-smooth scrolling
-- ✨ Interactive particle constellation background
-- 🖱️ Custom blend-mode cursor with magnetic buttons
-- 🌓 Dark / Light theme toggle with persistence
-- 📱 Fully responsive (iPhone SE → 4K)
-- ⚡ Lighthouse 95+ performance
-- ♿ WCAG 2.1 AA accessible
-- 🔍 SEO optimized with Open Graph & structured data
+## Folders
 
-## 🛠️ Tech Stack
+- `assets/photos` photos used on the page
+- `images/eca` original certificates, with web copies in `images/eca/view`
+- `tools` the page builder. It is not published.
 
-- **HTML5** — Semantic, accessible markup
-- **CSS3** — Custom properties, glassmorphism, grid, flexbox
-- **JavaScript** — Vanilla ES6+ modules
-- **GSAP** — Professional animation library
-- **Lenis** — Smooth scroll engine
-- **Vercel** — Deployment & hosting
+The earlier version of this site is kept in the `old-portfolio-backup` branch.
 
-## 📦 Getting Started
-
-```bash
-# Clone the repo
-git clone https://github.com/YOUR_USERNAME/portfolio.git
-
-# Navigate into the project
-cd portfolio
-
-# Start dev server
-npm run dev
-```
-
-## 📄 License
-
-MIT © Emon
+The Anek typeface is by Ek Type, under the SIL Open Font License (`assets/anek-LICENSE.txt`).

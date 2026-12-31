@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://emonsarker.com/sitemap.xml
+Sitemap: https://kawsermahmudemon.vercel.app/sitemap.xml
