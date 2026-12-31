@@ -1,141 +1,86 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const certCards = document.querySelectorAll('.cert-card');
-  
-  if (certCards.length === 0) return;
+  const cards = document.querySelectorAll('.cert-card');
+  if (!cards.length) return;
 
-  // Create Modal HTML
-  const modalHTML = `
-    <div class="cert-modal-overlay" id="cert-modal">
+  // Topic filter: applies to the featured row and the grid together
+  const filters = document.querySelectorAll('.cert-filter');
+  filters.forEach(btn => btn.addEventListener('click', () => {
+    filters.forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
+    const topic = btn.dataset.filter;
+    document.querySelectorAll('#eca-grid .cert-card, .cert-featured .cert-card').forEach(card => {
+      card.hidden = topic !== 'all' && card.dataset.cat !== topic;
+    });
+  }));
+
+  document.body.insertAdjacentHTML('beforeend', `
+    <div class="cert-modal-overlay" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
       <div class="cert-modal-container">
-        <!-- Left: Preview -->
-        <div class="cert-modal-preview">
-          <div class="cert-modal-header-bar">
-            <div class="cert-viewer-status">REC</div>
-            <div class="cert-viewer-timecode" id="cert-timecode">00:00:00:00</div>
-          </div>
-          <div class="cert-preview-content" id="cert-preview-content">
-            <!-- Image or PDF placeholder will be injected here -->
-          </div>
-        </div>
-        
-        <!-- Right: Inspector Details -->
+        <div class="cert-preview-content"></div>
         <div class="cert-modal-details">
-          <button class="cert-modal-close" id="cert-modal-close" aria-label="Close Modal">&times;</button>
-          
-          <div class="cert-details-inner">
-            <h3 class="cert-detail-title" id="cert-modal-title">Title</h3>
-            
-            <div class="cert-meta-section">
-              <span class="cert-meta-label">CONTEXT / OBTAINED</span>
-              <div class="cert-meta-value" id="cert-modal-context">Context goes here</div>
-            </div>
-            
-            <div class="cert-meta-section">
-              <span class="cert-meta-label">PURPOSE / LEARNINGS</span>
-              <div class="cert-meta-value" id="cert-modal-purpose">Purpose goes here</div>
-            </div>
-            
-            <div class="cert-meta-section" style="border-bottom: none; padding-bottom: 0;">
-              <span class="cert-meta-label">VALUE & IMPACT</span>
-              <div class="cert-meta-value" id="cert-modal-impact">Impact goes here</div>
-            </div>
-          </div>
-          
-          <div class="cert-actions">
-            <a href="#" id="cert-modal-link" target="_blank" rel="noopener noreferrer">
-              VIEW FULL FILE
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-            </a>
-          </div>
+          <h3 class="cert-detail-title" id="cert-modal-title"></h3>
+          <p class="cert-detail-org"></p>
+          <p class="cert-detail-date"></p>
+          <p class="cert-detail-about"></p>
+          <a class="cert-modal-link" target="_blank" rel="noopener noreferrer">Open original file</a>
         </div>
+        <button type="button" class="cert-modal-close" aria-label="Close">&times;</button>
       </div>
-    </div>
-  `;
-
-  // Inject modal into body
-  document.body.insertAdjacentHTML('beforeend', modalHTML);
+    </div>`);
 
   const modal = document.getElementById('cert-modal');
-  const closeBtn = document.getElementById('cert-modal-close');
-  const previewContent = document.getElementById('cert-preview-content');
-  const mTitle = document.getElementById('cert-modal-title');
-  const mContext = document.getElementById('cert-modal-context');
-  const mPurpose = document.getElementById('cert-modal-purpose');
-  const mImpact = document.getElementById('cert-modal-impact');
-  const mLink = document.getElementById('cert-modal-link');
-  const mTimecode = document.getElementById('cert-timecode');
+  const box = modal.querySelector('.cert-modal-container');
+  const preview = modal.querySelector('.cert-preview-content');
+  const link = modal.querySelector('.cert-modal-link');
+  const closeBtn = modal.querySelector('.cert-modal-close');
+  let opener = null;
 
-  // Timecode generator
-  let timecodeInterval;
-  const startTimecode = () => {
-    let f = 0, s = 0, m = 0, h = 0;
-    clearInterval(timecodeInterval);
-    timecodeInterval = setInterval(() => {
-      f++;
-      if(f >= 24) { f = 0; s++; }
-      if(s >= 60) { s = 0; m++; }
-      if(m >= 60) { m = 0; h++; }
-      mTimecode.innerText = 
-        String(h).padStart(2, '0') + ':' + 
-        String(m).padStart(2, '0') + ':' + 
-        String(s).padStart(2, '0') + ':' + 
-        String(f).padStart(2, '0');
-    }, 41); // ~24fps
+  const setText = (selector, text) => {
+    const el = modal.querySelector(selector);
+    el.textContent = text || '';
+    el.hidden = !text;
   };
 
-  const openModal = (card) => {
-    const title = card.getAttribute('data-title') || 'Certificate';
-    const context = card.getAttribute('data-context') || 'Information not available.';
-    const purpose = card.getAttribute('data-purpose') || 'Information not available.';
-    const impact = card.getAttribute('data-impact') || 'Information not available.';
-    const link = card.getAttribute('href');
-    const isImage = link.match(/\.(jpeg|jpg|gif|png)$/i) != null;
-
-    // Populate data
-    mTitle.innerText = title;
-    mContext.innerText = context;
-    mPurpose.innerText = purpose;
-    mImpact.innerText = impact;
-    mLink.href = link;
-
-    // Build Preview
-    if (isImage) {
-      previewContent.innerHTML = `<img src="${link}" alt="${title}">`;
-    } else {
-      previewContent.innerHTML = `
-        <iframe src="${link}#toolbar=0&navpanes=0&scrollbar=0" width="100%" height="100%" style="border: none; border-radius: 4px;"></iframe>
-      `;
+  const open = card => {
+    const d = card.dataset;
+    opener = card;
+    setText('.cert-detail-title', d.title);
+    setText('.cert-detail-org', d.org);
+    setText('.cert-detail-date', d.date);
+    setText('.cert-detail-about', d.about);
+    preview.innerHTML = '';
+    if (d.view) {
+      const img = new Image();
+      img.src = d.view;
+      img.alt = d.title + ' certificate';
+      preview.appendChild(img);
+      link.href = d.file;
     }
-
+    link.style.display = d.view ? '' : 'none';
+    box.classList.toggle('no-scan', !d.view);
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
-    startTimecode();
+    closeBtn.focus();
   };
 
-  const closeModal = () => {
+  const close = () => {
     modal.classList.remove('active');
     document.body.style.overflow = '';
-    clearInterval(timecodeInterval);
-    setTimeout(() => {
-      previewContent.innerHTML = '';
-    }, 400); // wait for transition
+    if (opener) opener.focus();
   };
 
-  certCards.forEach(card => {
-    card.addEventListener('click', (e) => {
+  cards.forEach(card => card.addEventListener('click', () => open(card)));
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', e => {
+    if (!modal.classList.contains('active')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {
+      const stops = [link, closeBtn].filter(el => el.offsetParent !== null);
       e.preventDefault();
-      openModal(card);
-    });
-  });
-
-  closeBtn.addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-  
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
-      closeModal();
+      stops[(stops.indexOf(document.activeElement) + 1) % stops.length].focus();
     }
   });
 });
