@@ -38,21 +38,6 @@ const blogs = {
       
       <p>Building this wasn't just about teaching Python or C++. It was about breaking the mental barrier that rural students face when looking at modern technology. Today, seeing those students build their own apps and robotics projects is the greatest reward I could ask for.</p>
     `
-  },
-  3: {
-    category: "Journey & Reflection",
-    time: "4 min read",
-    date: "May 2026",
-    title: "Overcoming the Visa Barrier: The Road to Kent State",
-    author: "Emon Sarker",
-    content: `
-      <p>Getting admitted to a US university as an international student is tough. But getting the visa can sometimes be an insurmountable wall. I faced multiple rejections under section 214(b) in early 2026. For a moment, it felt like the floodwaters of 2014 all over again—a force outside my control threatening to wash away my dreams.</p>
-      
-      <h3>Perseverance</h3>
-      <p>But resilience is built into my code. I didn't give up. With the unwavering support of Kent State University and an emergency expedite request, I finally secured my F-1 Visa approval. This fall, I'll be joining Kent State as a Computer Science Freshman.</p>
-      
-      <p>This journey taught me that "No" is rarely the final answer. It's just a variable waiting to be reassigned. I look forward to taking this resilience to Ohio, and eventually, the global tech industry.</p>
-    `
   }
 };
 
