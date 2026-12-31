@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   copyBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const email = 'mdemonsarker.personal@gmail.com';
+      const email = 'emonsarker.personal@gmail.com';
       
       navigator.clipboard.writeText(email).then(() => {
         // Find text spans if it's the hero button
