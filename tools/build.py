@@ -49,6 +49,7 @@ def finder():
               dict(en='Copy my email address', bn='আমার ইমেইল কপি করুন', do='copy', kind=KIND['do'], top=1),
               dict(en='Switch light or dark', bn='আলো বা অন্ধকার থিম', do='theme', kind=KIND['do'], more='theme', top=1),
               dict(en='Read this site in Bangla', bn='ইংরেজিতে পড়ুন', do='lang', kind=KIND['do'], more='language', top=1)]
+    items += [dict(en=w[2][0], bn=w[2][1], href='/#' + w[0], kind=KIND['project'], more=w[5] + ' ' + w[3][0] + ' ' + w[3][1]) for w in LIVE]
     items += [dict(en=w[4][0], bn=w[4][1], **({'project': w[0]}), kind=KIND['project'], more=w[7] + ' ' + w[1]) for w in WORK]
     items += [dict(en=a['title'][0], bn=a['title'][1], href=f"/writing/{a['slug']}", kind=KIND['post']) for a in ARTICLES]
     items += [dict(en=c[3], bn=c[3], cert='cert-' + c[0], kind=KIND['cert'], more=c[4]) for c in CERTS]
@@ -129,6 +130,21 @@ def filters(target, items):
     return f'<div class="filters" role="group" data-filters="{target}" {attr("aria-label", "Filter", "বাছাই")}>{b}</div>'
 
 
+def live(w):
+    """A project people can open: its real screen laid on its own cloth, the highlights and the way in."""
+    i, dye, title, short, points, tags, url, code, both, alt = w
+    pic = lambda f, cls='': f'<img{cls} src="{asset(f"/assets/work/{f}.webp")}" width="1200" height="750" alt="{esc(title[0])}: {esc(alt)}" loading="lazy">'
+    shots = pic(i + '-en', ' class="en"') + pic(i + '-bn', ' class="bn"') if both else pic(i)
+    main = (url, 'open_live', url[8:]) if url else (code, 'open_repo', code[8:])
+    second = f'<a class="btn line" href="{code}" target="_blank" rel="noopener">{t("see_code")}<span class="sr"> {two(title)}</span></a>' if url else ''
+    return f'''<li class="live" id="{i}"><a class="mat" href="{main[0]}" target="_blank" rel="noopener" tabindex="-1"><canvas aria-hidden="true" data-motif="buti" data-ground="{dye[0]}" data-thread="{dye[1]}"></canvas>{shots}</a>
+<h3>{two(title)}</h3><p class="short">{two(short)}</p>
+<ul class="points">{"".join(f"<li>{two(x)}</li>" for x in points)}</ul>
+<p class="meta">{esc(tags)}</p>
+<div class="row"><a class="btn" href="{main[0]}" target="_blank" rel="noopener">{t(main[1])}<span class="sr"> {two(title)}</span></a>{second}</div></li>
+'''
+
+
 def home():
     hero, sm = asset('/assets/photos/hero.webp'), asset('/assets/photos/hero-sm.webp')
     P = lambda n: asset(f'/assets/photos/{n}.webp')
@@ -175,6 +191,9 @@ def home():
 </div>
 </section>
 <section id="work"><div class="intro"><h2>{t('work_h')}</h2><p>{t('work_p')}</p></div>
+<ul class="lives">
+{''.join(live(w) for w in LIVE)}</ul>
+<div class="intro more"><h3>{t('more_h')}</h3><p>{t('more_p')}</p></div>
 {filters('work-grid', [('all', 'f_all'), ('software', 'f_software'), ('hardware', 'f_hardware'), ('community', 'f_community'), ('business', 'f_business')])}
 <ul class="cloths" id="work-grid">
 {work}</ul></section>
@@ -251,7 +270,9 @@ def cv():
     en = lambda p: esc(p[0])
     job = lambda w, r, o, d: f'<li><b>{en(r)}</b><i>{en(w)}</i><span>{en(o)}. {en(d)}</span></li>'
     ed, ex = [JOURNEY[0], JOURNEY[5], JOURNEY[6]], [JOURNEY[3], JOURNEY[1], JOURNEY[2]]
-    pick = [w for w in WORK if w[0] in ('ai-projects', 'car-rental', 'digital-market', 'smart-farm', 'blood-club', 'robot')]
+    ai = LIVE[0]
+    pick = [(ai[0], '', '', (), ai[2], ('Seven small AI systems that run on an ordinary laptop, with no API keys.', ''), ('', ''), 'Python, TensorFlow, scikit-learn, FastAPI, Hugging Face')]
+    pick += [w for w in WORK if w[0] in ('car-rental', 'digital-market', 'smart-farm', 'blood-club', 'robot')]
     cs = [c for c in CERTS if c[0] in ('3zero', 'unicorn', 'changemakers', 'cyber', 'career', 'figma')]
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Emon Sarker, CV</title><meta name="robots" content="noindex"><style>
 @font-face{{font-family:Anek;src:url(/assets/anek-latin.woff2);font-weight:350 800;font-stretch:75% 125%}}
