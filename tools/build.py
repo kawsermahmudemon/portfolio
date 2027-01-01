@@ -135,9 +135,9 @@ def live(w):
     i, dye, title, short, points, tags, url, code, both, alt = w
     pic = lambda f, cls='': f'<img{cls} src="{asset(f"/assets/work/{f}.webp")}" width="1200" height="750" alt="{esc(title[0])}: {esc(alt)}" loading="lazy">'
     shots = pic(i + '-en', ' class="en"') + pic(i + '-bn', ' class="bn"') if both else pic(i)
-    main = (url, 'open_live', url[8:]) if url else (code, 'open_repo', code[8:])
-    second = f'<a class="btn line" href="{code}" target="_blank" rel="noopener">{t("see_code")}<span class="sr"> {two(title)}</span></a>' if url else ''
-    return f'''<li class="live" id="{i}"><a class="mat" href="{main[0]}" target="_blank" rel="noopener" tabindex="-1"><canvas aria-hidden="true" data-motif="buti" data-ground="{dye[0]}" data-thread="{dye[1]}"></canvas>{shots}</a>
+    main = (url, 'open_live' if code else 'open_site', url[8:]) if url else (code, 'open_repo', code[8:])
+    second = f'<a class="btn line" href="{code}" target="_blank" rel="noopener">{t("see_code")}<span class="sr"> {two(title)}</span></a>' if url and code else ''
+    return f'''<li class="live{" lead" if w is LIVE[0] else ""}" id="{i}"><a class="mat" href="{main[0]}" target="_blank" rel="noopener" tabindex="-1"><canvas aria-hidden="true" data-motif="buti" data-ground="{dye[0]}" data-thread="{dye[1]}"></canvas>{shots}</a>
 <h3>{two(title)}</h3><p class="short">{two(short)}</p>
 <ul class="points">{"".join(f"<li>{two(x)}</li>" for x in points)}</ul>
 <p class="meta">{esc(tags)}</p>
@@ -270,7 +270,7 @@ def cv():
     en = lambda p: esc(p[0])
     job = lambda w, r, o, d: f'<li><b>{en(r)}</b><i>{en(w)}</i><span>{en(o)}. {en(d)}</span></li>'
     ed, ex = [JOURNEY[0], JOURNEY[5], JOURNEY[6]], [JOURNEY[3], JOURNEY[1], JOURNEY[2]]
-    ai = LIVE[0]
+    ai = next(w for w in LIVE if w[0] == 'ai-projects')
     pick = [(ai[0], '', '', (), ai[2], ('Seven small AI systems that run on an ordinary laptop, with no API keys.', ''), ('', ''), 'Python, TensorFlow, scikit-learn, FastAPI, Hugging Face')]
     pick += [w for w in WORK if w[0] in ('car-rental', 'digital-market', 'smart-farm', 'blood-club', 'robot')]
     cs = [c for c in CERTS if c[0] in ('3zero', 'unicorn', 'changemakers', 'cyber', 'career', 'figma')]

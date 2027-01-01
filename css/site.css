@@ -122,6 +122,14 @@ h3 button:focus-visible::after { outline: 3px solid var(--mark); outline-offset:
 .intro.more { margin-top: var(--gap); }
 .intro.more h3 { font-size: clamp(1.9rem, 3.4vw, 3rem); font-weight: 740; font-stretch: 86%; line-height: 1.1; }
 
+/* The first one takes the whole width, with its words beside it. */
+@media (min-width: 861px) {
+  .live.lead { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; column-gap: clamp(1.5rem, 3.6vw, 3.5rem); }
+  .lead .mat { grid-row: 1 / -1; }
+  .lead > :not(.mat) { grid-column: 2; }
+  .lead h3 { margin-top: .2rem; font-size: clamp(2.4rem, 4.4vw, 3.8rem); }
+}
+
 /* About */
 .river { padding: 0; margin-top: var(--gap); position: relative; }
 .river img { width: 100%; height: clamp(30rem, 54vw, 52rem); object-fit: cover; object-position: 40% 100%; }
