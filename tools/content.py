@@ -97,7 +97,7 @@ LIVE = [
     ('kham', ('cotton', 'indigo'), ('Kham', 'খাম'),
      ('Scholarship applications, packed in time.', 'বৃত্তির আবেদন, সময়মতো গোছানো।'),
      [('Every application is an envelope, and every finished paper is a stamp', 'প্রতিটা আবেদন একটা খাম, তৈরি হওয়া প্রতিটা কাগজ একটা ডাকটিকিট'),
-      ('Checks your results against the rules of six real scholarships', 'আপনার ফলাফল ছয়টা আসল বৃত্তির শর্তের সঙ্গে মেলায়'),
+      ('Seventeen real scholarships: what they pay, when they open, and whether you fit the rules', '১৭টা আসল বৃত্তি: কত টাকা দেয়, কবে খোলে, আর শর্তগুলো আপনার সঙ্গে মেলে কি না'),
       ('Catches the wrong country left in a copied motivation letter', 'কপি করা মোটিভেশন লেটারে ভুল দেশের নাম থেকে গেলে ধরে')],
      'TypeScript, React, Hono, PostgreSQL', 'https://kham-five.vercel.app', 'https://github.com/kawsermahmudemon/kham', True,
      'Brown envelopes on a desk, each with coloured stamps for the papers that are ready'),
